@@ -4,7 +4,19 @@ Diário de descobertas espaciais para Android, feito em **Flutter** com **Fireba
 
 O app busca imagens reais no acervo público da **NASA**, traduz o conteúdo para o português e deixa cada pessoa guardar, no seu diário pessoal, **a pergunta que cada descoberta despertou**. O diário fica na nuvem e só o dono da conta tem acesso.
 
-> Atividade final de Programação Mobile (IFRO). Opção A: Radar Orbital.
+## Identificação acadêmica
+
+| Informação | Detalhe |
+|---|---|
+| Estudante | Igor Malher da Costa |
+| Matrícula | 2025105100022 |
+| Curso | ADS |
+| Disciplina | Programação Mobile |
+| Professor | Andrey Alencar Quadros |
+| Instituição | Instituto Federal de Educação, Ciência e Tecnologia de Rondônia (IFRO) |
+| Campus | Ariquemes |
+| Atividade | Trabalho final — Opção A: Radar Orbital |
+| Data | 2 de dezembro de 2026 |
 
 ## Funcionalidades
 
@@ -77,4 +89,7 @@ match /{document=**} { allow read, write: if false; }
 
 ## Créditos
 
-As imagens e os textos vêm da **NASA Image and Video Library** (images.nasa.gov) e são de domínio público. Este é um projeto acadêmico independente, sem afiliação com a NASA.
+- **Desenvolvimento:** Igor Malher da Costa — estudante do curso de ADS do IFRO, Campus Ariquemes.
+- **Orientação da atividade:** Professor Andrey Alencar Quadros — disciplina de Programação Mobile.
+
+As imagens e os textos são obtidos da [NASA Image and Video Library](https://images.nasa.gov/) por meio de seu acervo público. Este é um projeto acadêmico independente, sem afiliação ou endosso da NASA.
