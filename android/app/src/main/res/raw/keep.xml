@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Garante que os ícones usados pelas notificações não sejam removidos no build de release. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_radar,@drawable/ic_launcher_foreground" />

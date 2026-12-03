@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone do app: radar (anéis + feixe de varredura + "descoberta" âmbar).
+     Área segura do ícone adaptativo: círculo de 66dp no centro de 108dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- feixe de varredura (setor translúcido) -->
+    <path
+        android:fillColor="#554DD9F0"
+        android:pathData="M54,54 L54,24 A30,30 0 0,1 75.21,32.79 Z" />
+    <!-- anéis -->
+    <path
+        android:strokeColor="#4DD9F0"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z" />
+    <path
+        android:strokeColor="#994DD9F0"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"
+        android:pathData="M54,34 A20,20 0 1,1 53.99,34 Z" />
+    <path
+        android:strokeColor="#664DD9F0"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M54,44 A10,10 0 1,1 53.99,44 Z" />
+    <!-- linha do feixe -->
+    <path
+        android:strokeColor="#4DD9F0"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,54 L75.21,32.79" />
+    <!-- centro -->
+    <path
+        android:fillColor="#4DD9F0"
+        android:pathData="M54,51 A3,3 0 1,1 53.99,51 Z" />
+    <!-- descoberta (ponto âmbar) -->
+    <path
+        android:fillColor="#FFC857"
+        android:pathData="M66,37 A3.5,3.5 0 1,1 65.99,37 Z" />
+</vector>

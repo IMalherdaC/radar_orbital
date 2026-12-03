@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "966573753103",
+    "project_id": "radar-orbital-ifro-zowof",
+    "storage_bucket": "radar-orbital-ifro-zowof.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:966573753103:android:769580b3c89ad3dbb9747a",
+        "android_client_info": {
+          "package_name": "br.edu.ifro.radarorbital.radar_orbital"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEtOoahnuhAEIDFv-PvpVcycX_7xn83OY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

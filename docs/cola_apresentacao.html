@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cola da apresentação — Radar Orbital</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #111a2e; font-size: 10pt; line-height: 1.3; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 2mm; color: #0b1020; }
+  h2 { font-size: 12.5pt; margin: 3.5mm 0 1.6mm; padding: 1.5mm 3mm; color: #fff; background: #0b1020; border-left: 5px solid #18b6d1; border-radius: 3px; }
+  h3 { font-size: 10.5pt; margin: 2.2mm 0 1mm; color: #0b6f80; }
+  .sub { color: #4a5675; margin-bottom: 3mm; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 2mm; }
+  th { background: #e3f6fa; color: #0b1020; text-align: left; font-size: 9.5pt; text-transform: uppercase; letter-spacing: .3px; }
+  th, td { border: 1px solid #cfd8e6; padding: 1.1mm 2mm; vertical-align: top; }
+  td.t { width: 14mm; font-weight: 700; color: #0b6f80; white-space: nowrap; }
+  td.a { width: 42%; }
+  td.l { width: 16mm; font-weight: 700; font-family: Consolas, monospace; color: #8a5a00; text-align: center; }
+  b, strong { color: #0b1020; }
+  .say { font-style: italic; }
+  .k { background: #fff3cf; padding: 0 1.2mm; border-radius: 2px; font-weight: 600; }
+  code { font-family: Consolas, monospace; font-size: 9.8pt; background: #eef2f8; padding: 0 1mm; border-radius: 2px; }
+  .box { border: 1.5px solid #18b6d1; border-radius: 4px; padding: 2.5mm 3.5mm; margin: 2mm 0; background: #f4fbfd; }
+  .warn { border-color: #e0483e; background: #fff4f3; }
+  .warn b { color: #b3261e; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin: 2mm 0; }
+  .tl { border-radius: 4px; padding: 2.5mm 3mm; color: #fff; }
+  .tl b { color: #fff; display: block; font-size: 12pt; }
+  .b1 { background: #2a3a6e; } .b2 { background: #0b6f80; } .b3 { background: #7a4f00; }
+  ul { margin: 1mm 0 1mm 5mm; padding: 0; } li { margin: .6mm 0; }
+  .check li { list-style: "☐  "; }
+  .small { font-size: 9.5pt; color: #4a5675; }
+  .q { font-weight: 700; color: #0b1020; }
+  .qa td:first-child { width: 38%; }
+  .foot { margin-top: 3mm; font-size: 8.5pt; color: #7a849c; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1 ============ -->
+<section class="page">
+  <h1>🛰️ Cola da apresentação — Radar Orbital</h1>
+  <div class="sub">Atividade final • Programação Mobile • IFRO • Prof. Andrey • Opção A</div>
+
+  <h2>Mapa do vídeo (≈ 6 min)</h2>
+  <div class="timeline">
+    <div class="tl b1"><b>BLOCO 1 • 0:00–0:45</b>Câmera: quem sou, o app, o problema, as tecnologias.</div>
+    <div class="tl b2"><b>BLOCO 2 • 0:45–4:00</b>Emulador: cadastro → busca → detalhes → salvar → editar → excluir → reabrir → sair → entrar.</div>
+    <div class="tl b3"><b>BLOCO 3 • 4:00–6:00</b>Push com app em 2º plano + código (JSON e regras) + encerramento.</div>
+  </div>
+
+  <h2>A ideia em 3 frases (decore)</h2>
+  <div class="box">
+    <p>1. <b>O que é:</b> um <span class="k">diário de curiosidades espaciais</span> com imagens reais da <b>NASA</b>.</p>
+    <p>2. <b>Problema:</b> a curiosidade passa e a pergunta se perde → o app <span class="k">guarda a pergunta</span> que cada imagem despertou.</p>
+    <p>3. <b>Como:</b> Flutter + <b>API da NASA (JSON)</b> + <b>Firebase</b> (login, banco por usuário e push) — tudo <span class="k">em português</span>.</p>
+  </div>
+
+  <h2>Antes de apertar “gravar”</h2>
+  <ul class="check">
+    <li>Emulador <b>Pixel_8</b> ligado, app aberto e <b>deslogado</b> (tela de entrada).</li>
+    <li>E-mail <b>novo</b> de teste para o cadastro + senha de teste (<b>não falar a senha</b>).</li>
+    <li>Chrome com as abas: <b>Messaging</b> (campanha pronta) • Firestore • Regras • NASA JSON.</li>
+    <li>Android Studio com <code>nasa_api_service.dart</code>, <code>nasa_item.dart</code> e <code>firestore.rules</code> abertos.</li>
+    <li>Notificações do PC desligadas • WhatsApp e abas pessoais fechados.</li>
+  </ul>
+
+  <div class="box warn">
+    <b>NUNCA mostrar:</b> senha • token FCM completo (cole no Console <b>fora do quadro</b>) • “Configurações → Contas de serviço” / chaves privadas.
+  </div>
+
+  <div class="box"><b>Depois de gravar:</b> YouTube como <b>“Não listado”</b> • testar o link em <b>janela anônima</b> • enviar ao Prof. Andrey.</div>
+
+  <h2>Bloco 1 — fala da câmera (0:00–0:45)</h2>
+  <ul>
+    <li class="say">“Olá, professor Andrey, sou <b>[seu nome]</b> e este é o <b>Radar Orbital</b>, Opção A.”</li>
+    <li class="say">“Quando a gente vê uma imagem do espaço surge uma dúvida… e ela se perde.”</li>
+    <li class="say">“O app busca imagens <b>reais da NASA</b> e guarda num <b>diário pessoal</b> a <b>pergunta</b> que cada uma despertou.”</li>
+    <li class="say">“Tecnologias: <b>Flutter / Material 3</b>, <b>API da NASA em JSON</b>, <b>Firebase Auth</b>, <b>Firestore</b> protegido por usuário e <b>push com FCM</b>.”</li>
+    <li class="say">“E fui além: o app é todo <b>em português</b>, mesmo a NASA sendo em inglês.”</li>
+  </ul>
+  <div class="foot">Radar Orbital • cola da apresentação</div>
+</section>
+
+<!-- ============ PÁGINA 2 ============ -->
+<section class="page">
+  <h2>Bloco 2 — demonstração (0:45–4:00)</h2>
+  <table>
+    <tr><th>Tempo</th><th>Faço na tela</th><th>Falo (frase curta)</th></tr>
+    <tr><td class="t">0:45</td><td class="a">Tela de entrada.</td><td class="say">“Tema espacial escuro, logo próprio, céu estrelado.”</td></tr>
+    <tr><td class="t">0:55</td><td class="a"><b>Criar conta</b> com campos vazios.</td><td class="say">“Validação: <span class="k">e-mail válido</span>, <span class="k">senha ≥ 6</span>, <span class="k">confirmação igual</span>.”</td></tr>
+    <tr><td class="t">1:05</td><td class="a">Preencho e crio a conta.</td><td class="say">“Conta criada no <b>Firebase Authentication</b> — SnackBar confirma.”</td></tr>
+    <tr><td class="t">1:15</td><td class="a">Digito <b>buraco negro</b> e busco.</td><td class="say">“Busco em português → vira <b>black hole</b> → <span class="k">GET real</span> na NASA → títulos traduzidos.”</td></tr>
+    <tr><td class="t">1:35</td><td class="a">Rolo a lista.</td><td class="say">“Card: miniatura, título, <b>data formatada</b>, centro da NASA.”</td></tr>
+    <tr><td class="t">1:45</td><td class="a">Abro um card • <b>Ver original</b> • volto.</td><td class="say">“Detalhes: imagem grande, data, código e <b>descrição completa</b> traduzida.”</td></tr>
+    <tr><td class="t">2:00</td><td class="a">Toco na imagem (tela cheia).</td><td class="say">“Tela cheia com <b>zoom</b>.”</td></tr>
+    <tr><td class="t">2:10</td><td class="a"><b>Salvar no Diário</b> → Salvar vazio → escrevo a pergunta.</td><td class="say">“Pergunta <span class="k">obrigatória, mínimo 5</span>; grava no <b>Firestore</b> com o meu <b>UID</b>.”</td></tr>
+    <tr><td class="t">2:30</td><td class="a">Botão vira “Já está no Diário”.</td><td class="say">“O app <b>evita duplicado</b>.”</td></tr>
+    <tr><td class="t">2:35</td><td class="a">Chip <b>Saturno</b> → salvo com “Já explorei” ligado.</td><td class="say">“Segunda descoberta, já <b>explorada</b>.”</td></tr>
+    <tr><td class="t">2:50</td><td class="a">Aba <b>Meu Diário</b> • filtros.</td><td class="say">“<span class="k">Tempo real</span> com StreamBuilder • mais recentes primeiro • filtros.”</td></tr>
+    <tr><td class="t">3:05</td><td class="a">✏️ Edito pergunta + status.</td><td class="say">“<b>Editar</b>: atualiza o documento no Firestore.”</td></tr>
+    <tr><td class="t">3:15</td><td class="a">“Marcar como explorada”.</td><td class="say">“Troca rápida de status no card.”</td></tr>
+    <tr><td class="t">3:20</td><td class="a">🗑️ Excluir → confirmo.</td><td class="say">“<b>Excluir</b> pede confirmação; remoção definitiva.”</td></tr>
+    <tr><td class="t">3:30</td><td class="a">Fecho o app (recentes, arrasto) e reabro.</td><td class="say">“Continuo logado e o diário voltou: <span class="k">persistência</span>.”</td></tr>
+    <tr><td class="t">3:45</td><td class="a"><b>Sair</b> → confirmo → aba Diário.</td><td class="say">“Visitante vê <b>Acesso restrito</b>; salvar manda para o login.”</td></tr>
+    <tr><td class="t">3:55</td><td class="a"><b>Entrar ou cadastrar</b> → login.</td><td class="say">“Entrando de novo, o diário volta igual.”</td></tr>
+  </table>
+
+  <div class="box">
+    <b>Os 4 estados da busca</b> (se sobrar tempo, cite): <span class="k">inicial</span> com atalhos • <span class="k">carregando</span> • <span class="k">vazio</span> (“Nenhum registro”) • <span class="k">erro</span> com “Tentar novamente”.
+  </div>
+  <div class="foot">Radar Orbital • cola da apresentação</div>
+</section>
+
+<!-- ============ PÁGINA 3 ============ -->
+<section class="page">
+  <h2>Bloco 3 — Push (4:00–4:45)</h2>
+  <table>
+    <tr><th>Faço na tela</th><th>Falo (frase curta)</th></tr>
+    <tr><td class="a">🛰️ <b>Diagnóstico Push</b>.</td><td class="say">“Permissão concedida • token FCM = <b>endereço do aparelho</b> • aparece <span class="k">mascarado</span> (dado sensível).”</td></tr>
+    <tr><td class="a"><b>Copiar token FCM</b> → botão <b>Home</b>.</td><td class="say">“Copio sem mostrar e deixo o app em <b>segundo plano</b>.”</td></tr>
+    <tr><td class="a">Chrome → Messaging → <b>Enviar mensagem de teste</b> → colar (fora do quadro) → <b>+</b> → <b>Testar</b>.</td><td class="say">“Envio a mensagem de teste pelo <b>Firebase Console</b>.”</td></tr>
+    <tr><td class="a">Notificação chega → toco nela.</td><td class="say">“Chegou com o ícone do app • ao tocar abre no <b>Meu Diário</b> com a mensagem.”</td></tr>
+  </table>
+  <p class="small">Se perguntarem: app <b>aberto</b> → <code>onMessage</code> (banner) • <b>2º plano</b> → <code>onMessageOpenedApp</code> • <b>fechado</b> → <code>getInitialMessage</code>.</p>
+
+  <h2>Código (4:45–5:45) — arquivo → linha → frase</h2>
+  <h3>1) <code>lib/services/nasa_api_service.dart</code> — o pedido à NASA</h3>
+  <table>
+    <tr><th>Linha</th><th>Falo</th></tr>
+    <tr><td class="l">27</td><td class="say">“Monto a <b>URL</b> da API com o termo.”</td></tr>
+    <tr><td class="l">34</td><td class="say">“<b>GET</b> com <span class="k">timeout de 15 s</span>.”</td></tr>
+    <tr><td class="l">37</td><td class="say">“Status <b>≠ 200</b> vira erro legível.”</td></tr>
+    <tr><td class="l">46</td><td class="say">“<code>jsonDecode</code>: texto → <b>Map</b> do Dart.”</td></tr>
+    <tr><td class="l">52</td><td class="say">“Entrego ao modelo, que cria a <b>lista de objetos</b>.”</td></tr>
+    <tr><td class="l">53–62</td><td class="say">“Timeout, sem internet e JSON inválido → mensagens em português.”</td></tr>
+  </table>
+
+  <h3>2) <code>lib/models/nasa_item.dart</code> — JSON → objeto (parsing defensivo)</h3>
+  <table>
+    <tr><th>Linha</th><th>Falo</th></tr>
+    <tr><td class="l">105–120</td><td class="say">“Leio <code>collection.items</code>; item incompleto é <b>pulado</b>, a lista não quebra.”</td></tr>
+    <tr><td class="l">61–80</td><td class="say">“<code>data</code> e <code>links</code> são listas: pego o 1º; sem ID/título/imagem → descarto.”</td></tr>
+    <tr><td class="l">86–90</td><td class="say">“Descrição com plano B: <code>description</code> → <code>description_508</code> → padrão.”</td></tr>
+    <tr><td class="l">146–152</td><td class="say">“Data ISO → <b>dd/MM/aaaa</b>.”</td></tr>
+  </table>
+
+  <h3>3) <code>firestore.rules</code> — cada conta só vê o que é seu</h3>
+  <table>
+    <tr><th>Linha</th><th>Falo</th></tr>
+    <tr><td class="l">4</td><td class="say">“Cada usuário tem a sua pasta: <code>users/{userId}/discoveries</code>.”</td></tr>
+    <tr><td class="l">5–6</td><td class="say">“Ler/excluir: só se <code>request.auth.uid == userId</code>.”</td></tr>
+    <tr><td class="l">8–10</td><td class="say">“Criar/editar: e o <code>uid</code> gravado tem que ser o meu.”</td></tr>
+    <tr><td class="l">13–14</td><td class="say">“Todo o resto: <b>bloqueado</b>.”</td></tr>
+  </table>
+  <div class="box"><b>Frase de efeito:</b> <span class="say">“As regras rodam <b>no servidor do Google</b> — mesmo um app modificado não lê o diário de outra pessoa.”</span></div>
+
+  <div class="foot">Radar Orbital • cola da apresentação</div>
+</section>
+
+<!-- ============ PÁGINA 4 ============ -->
+<section class="page">
+  <h2>Encerramento (5:45–6:00)</h2>
+  <p class="say">“Radar Orbital: API da NASA com JSON, app em português, login Firebase, diário com CRUD protegido por usuário e push. <b>18 testes passando</b> e build de release pronto. Obrigado, professor!”</p>
+
+  <h2>Se o professor perguntar… (resposta de 1 linha)</h2>
+  <table class="qa">
+    <tr><th>Pergunta</th><th>Resposta curta</th></tr>
+    <tr><td class="q">Como o JSON vira objeto?</td><td><code>jsonDecode</code> → Map → <code>NasaItem.fromJson</code> confere cada campo; incompleto é pulado.</td></tr>
+    <tr><td class="q">E se a internet cair?</td><td>Capturo o erro (sem conexão / timeout 15 s) e mostro “Tentar novamente”.</td></tr>
+    <tr><td class="q">Como protege o diário?</td><td>No app exige login; no servidor a regra compara <code>request.auth.uid</code> com o <code>userId</code> do caminho.</td></tr>
+    <tr><td class="q">Por que StreamBuilder?</td><td>Escuta o Firestore em <b>tempo real</b>: salvou/editou/excluiu → a lista atualiza sozinha.</td></tr>
+    <tr><td class="q">Como fica salvo ao reabrir?</td><td>Auth guarda a sessão no aparelho; Firestore guarda os dados na nuvem.</td></tr>
+    <tr><td class="q">Para que o <code>@pragma('vm:entry-point')</code>?</td><td>Marca a função do push em 2º plano para o compilador não removê-la.</td></tr>
+    <tr><td class="q">O que é o canal de notificação?</td><td>Exigência do Android 8+; criei <code>radar_orbital_channel</code> com importância <b>alta</b> (banner).</td></tr>
+    <tr><td class="q">Por que o token é mascarado?</td><td>Com o token completo qualquer um manda push ao aparelho — é dado sensível.</td></tr>
+    <tr><td class="q">De onde vem a tradução?</td><td>Serviço de tradução via HTTP; se falhar, mostra o original e o app continua.</td></tr>
+    <tr><td class="q">Como evita duplicado?</td><td>Antes de salvar, consulto se o <code>apiId</code> (nasa_id) já existe.</td></tr>
+  </table>
+
+  <h2>Palavras-chave para soltar na fala</h2>
+  <div class="grid">
+    <ul>
+      <li><span class="k">Material 3</span> • tema escuro</li>
+      <li><span class="k">Form + GlobalKey</span> (validação)</li>
+      <li><span class="k">GET + timeout 15 s</span></li>
+      <li><span class="k">jsonDecode / fromJson</span> (defensivo)</li>
+      <li><span class="k">SnackBar / AlertDialog</span></li>
+      <li><span class="k">authStateChanges</span> (login em tempo real)</li>
+    </ul>
+    <ul>
+      <li><span class="k">users/{uid}/discoveries</span></li>
+      <li><span class="k">request.auth.uid</span> (regras)</li>
+      <li><span class="k">StreamBuilder</span> • <span class="k">serverTimestamp</span></li>
+      <li><span class="k">CRUD</span>: criar, listar, editar, excluir</li>
+      <li><span class="k">onMessage • onMessageOpenedApp • getInitialMessage</span></li>
+      <li><span class="k">@pragma</span> • canal <span class="k">high</span> • token mascarado</li>
+    </ul>
+  </div>
+
+  <h2>Plano B (se der errado ao vivo)</h2>
+  <table>
+    <tr><th>Problema</th><th>O que faço</th></tr>
+    <tr><td>“Falha na comunicação”</td><td>Confiro a internet do emulador → <b>Tentar novamente</b>.</td></tr>
+    <tr><td>Títulos em inglês</td><td>Normal: tradutor não respondeu, app mostra o original. Sigo em frente.</td></tr>
+    <tr><td>Push não chegou (1 min)</td><td>🛰️ → <b>Atualizar</b> → copio o token de novo → reenvio (app em 2º plano).</td></tr>
+    <tr><td>“Já existe conta com este e-mail”</td><td>Uso outro e-mail de teste ou troco para <b>Entrar</b>.</td></tr>
+  </table>
+
+  <div class="foot">Radar Orbital • cola da apresentação</div>
+</section>
+
+</body>
+</html>
